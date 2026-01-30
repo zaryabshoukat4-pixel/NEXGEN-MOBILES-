@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Mobiles | Next Generation Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f5ff;
+            --deep-space: #0a0a0f;
+            --stardust: #1a1a2e;
+            --cosmic-purple: #2d1b69;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--deep-space);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .brand-font {
+            font-family: 'Syne', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00f5ff 0%, #7b2cbf 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.1);
+        }
+        
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glow-border {
+            position: relative;
+        }
+        
+        .glow-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #00f5ff, #7b2cbf, #ff006e);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .glow-border:hover::before {
+            opacity: 1;
+        }
+        
+        .cart-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hero-grid {
+            background-image: 
+                linear-gradient(rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, rgba(26, 26, 46, 0.6), rgba(10, 10, 15, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg transform rotate-3 group-hover:rotate-6 transition-transform"></div>
+                        <div class="absolute inset-0 bg-black rounded-lg flex items-center justify-center">
+                            <span class="text-2xl font-bold gradient-text">N</span>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold brand-font tracking-tight">NexGen<span class="text-cyan-400">Mobiles</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#phones" class="hover:text-cyan-400 transition-colors text-sm uppercase tracking-wider font-medium">Phones</a>
+                    <a href="#accessories" class="hover:text-cyan-400 transition-colors text-sm uppercase tracking-wider font-medium">Accessories</a>
+                    <a href="#deals" class="hover:text-cyan-400 transition-colors text-sm uppercase tracking-wider font-medium">Deals</a>
+                    <a href="#support" class="hover:text-cyan-400 transition-colors text-sm uppercase tracking-wider font-medium">Support</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:bg-white/10 rounded-full transition-colors">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button class="p-2 hover:bg-white/10 rounded-full transition-colors relative" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-cyan-400 to-purple-600 text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold hidden">0</span>
+                    </button>
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#phones" class="block px-3 py-2 hover:bg-white/10 rounded-lg">Phones</a>
+                <a href="#accessories" class="block px-3 py-2 hover:bg-white/10 rounded-lg">Accessories</a>
+                <a href="#deals" class="block px-3 py-2 hover:bg-white/10 rounded-lg">Deals</a>
+                <a href="#support" class="block px-3 py-2 hover:bg-white/10 rounded-lg">Support</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-[#0f0f1a] border-l border-white/10 transform translate-x-full transition-transform duration-300 z-50 shadow-2xl">
+        <div class="flex flex-col h-full">
+            <div class="flex justify-between items-center p-6 border-b border-white/10">
+                <h3 class="text-xl font-bold brand-font">Your Cart</h3>
+                <button onclick="toggleCart()" class="p-2 hover:bg-white/10 rounded-full">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <p class="text-gray-400 text-center py-8">Your cart is empty</p>
+            </div>
+            <div class="p-6 border-t border-white/10 space-y-4">
+                <div class="flex justify-between text-lg font-bold">
+                    <span>Total</span>
+                    <span id="cart-total" class="gradient-text">$0.00</span>
+                </div>
+                <button class="w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-bold hover:opacity-90 transition-opacity glow-border">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden" onclick="toggleCart()"></div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute top-1/4 left-10 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl float-animation"></div>
+        <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl float-animation" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center space-x-2 glass-panel px-4 py-2 rounded-full text-sm">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span>New Arrivals Available</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-none">
+                    Future in <br>
+                    <span class="gradient-text">Your Hands</span>
+                </h1>
+                
+                <p class="text-xl text-gray-400 max-w-lg leading-relaxed">
+                    Discover cutting-edge smartphones and premium accessories curated for the next generation. Experience technology without limits.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('phones')" class="px-8 py-4 bg-white text-black rounded-xl font-bold hover:bg-cyan-400 transition-colors flex items-center space-x-2 group">
+                        <span>Shop Now</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 transform group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button onclick="scrollToSection('deals')" class="px-8 py-4 glass-panel rounded-xl font-bold hover:bg-white/5 transition-colors">
+                        View Deals
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-8 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-3xl font-bold brand-font text-cyan-400">500+</div>
+                        <div class="text-sm text-gray-400">Devices</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/10"></div>
+                    <div>
+                        <div class="text-3xl font-bold brand-font text-purple-400">50k+</div>
+                        <div class="text-sm text-gray-400">Customers</div>
+                    </div>
+                    <div class="w-px h-12 bg-white/10"></div>
+                    <div>
+                        <div class="text-3xl font-bold brand-font text-pink-400">99%</div>
+                        <div class="text-sm text-gray-400">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <div class="relative w-full max-w-md aspect-[9/19] float-animation">
+                    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/20 to-purple-600/20 rounded-[3rem] blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=600&h=1200&fit=crop" 
+                         alt="Latest Smartphone" 
+                         class="relative z-10 w-full h-full object-cover rounded-[3rem] border-4 border-white/10 shadow-2xl">
+                    
+                    <!-- Floating UI Elements -->
+                    <div class="absolute -right-4 top-20 glass-panel p-4 rounded-2xl shadow-xl z-20 animate-bounce" style="animation-duration: 3s;">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="camera" class="w-5 h-5 text-cyan-400"></i>
+                            <span class="text-sm font-bold">200MP Camera</span>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -left-8 bottom-32 glass-panel p-4 rounded-2xl shadow-xl z-20 animate-bounce" style="animation-duration: 4s;">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="zap" class="w-5 h-5 text-yellow-400"></i>
+                            <span class="text-sm font-bold">Fast Charge</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Marquee -->
+    <div class="py-8 border-y border-white/10 bg-white/5">
+        <div class="marquee-container">
+            <div class="marquee-content text-4xl md:text-6xl font-bold brand-font opacity-20">
+                SMARTPHONES • ACCESSORIES • SMART WATCHES • HEADPHONES • CHARGERS • CASES • SCREEN PROTECTORS • POWER BANKS • SMARTPHONES • ACCESSORIES • SMART WATCHES • HEADPHONES • CHARGERS • CASES • SCREEN PROTECTORS • POWER BANKS •
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center">Browse <span class="gradient-text">Categories</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer hover-lift" onclick="filterProducts('phones')">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=800&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Smartphones">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Smartphones</h3>
+                    <p class="text-gray-300 mb-4">Latest flagships & budget picks</p>
+                    <span class="inline-flex items-center text-cyan-400 font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer hover-lift" onclick="filterProducts('accessories')">
+                <img src="https://images.unsplash.com/photo-1572569028738-411a197b8367?w=600&h=800&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Accessories">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Accessories</h3>
+                    <p class="text-gray-300 mb-4">Cases, chargers & more</p>
+                    <span class="inline-flex items-center text-purple-400 font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="group relative overflow-hidden rounded-3xl h-96 cursor-pointer hover-lift" onclick="filterProducts('audio')">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=800&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Audio">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8">
+                    <h3 class="text-3xl font-bold mb-2">Audio</h3>
+                    <p class="text-gray-300 mb-4">Premium sound experience</p>
+                    <span class="inline-flex items-center text-pink-400 font-medium">
+                        Explore <i data-lucide="arrow-right" class="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="phones" class="py-24 bg-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured <span class="gradient-text">Products</span></h2>
+                    <p class="text-gray-400 max-w-xl">Hand-picked selection of the best devices and accessories for your digital lifestyle.</p>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="flex space-x-2 bg-white/5 p-1 rounded-xl">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-lg text-sm font-medium transition-all bg-white/10 text-white" data-filter="all">All</button>
+                    <button onclick="filterProducts('phones')" class="filter-btn px-6 py-2 rounded-lg text-sm font-medium transition-all hover:bg-white/5 text-gray-400" data-filter="phones">Phones</button>
+                    <button onclick="filterProducts('accessories')" class="filter-btn px-6 py-2 rounded-lg text-sm font-medium transition-all hover:bg-white/5 text-gray-400" data-filter="accessories">Accessories</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-cyan-900/20 to-purple-900/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-4 p-6 rounded-2xl hover:bg-white/5 transition-colors">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="truck" class="w-8 h-8 text-black"></i>
+                    </div>
+                    <h4 class="text-xl font-bold">Free Shipping</h4>
+                    <p class="text-gray-400 text-sm">On orders over $50</p>
+                </div>
+                
+                <div class="space-y-4 p-6 rounded-2xl hover:bg-white/5 transition-colors">
+                    <div class="w-16 h-16 mx-auto bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-black"></i>
+                    </div>
+                    <h4 class="te
